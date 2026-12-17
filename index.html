@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111110" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Wick & Will" />
+  <title>Wick & Will</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111110;
+      --surface: #191917;
+      --surface-2: #22221f;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eceae4;
+      --muted: #8e8c84;
+      --success: #34a87a;
+      --danger: #d9534f;
+      --radius: 16px;
+      --accent: #e68a2e;
+      --accent-soft: rgba(230, 138, 46, 0.14);
+      --btn-text: #14110e;
+    }
+
+    body[data-mode="light"] {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface-2: #f0eee9;
+      --border: rgba(20, 20, 18, 0.09);
+      --text: #1f1f1c;
+      --muted: #73716a;
+      --btn-text: #ffffff;
+    }
+
+    body[data-accent="amber"] { --accent: #e68a2e; --accent-soft: rgba(230, 138, 46, 0.14); }
+    body[data-mode="light"][data-accent="amber"] { --accent: #c96d12; --accent-soft: rgba(201, 109, 18, 0.12); }
+
+    body[data-accent="emerald"] { --accent: #2ea376; --accent-soft: rgba(46, 163, 118, 0.14); }
+    body[data-mode="light"][data-accent="emerald"] { --accent: #1d825b; --accent-soft: rgba(29, 130, 91, 0.12); }
+
+    body[data-accent="crimson"] { --accent: #d95b5b; --accent-soft: rgba(217, 91, 91, 0.14); }
+    body[data-mode="light"][data-accent="crimson"] { --accent: #bd3b3b; --accent-soft: rgba(189, 59, 59, 0.12); }
+
+    body[data-accent="ochre"] { --accent: #d4a72c; --accent-soft: rgba(212, 167, 44, 0.15); }
+    body[data-mode="light"][data-accent="ochre"] { --accent: #a67e11; --accent-soft: rgba(166, 126, 17, 0.12); }
+
+    body[data-accent="cobalt"] { --accent: #4c8bf5; --accent-soft: rgba(76, 139, 245, 0.15); }
+    body[data-mode="light"][data-accent="cobalt"] { --accent: #2b66cc; --accent-soft: rgba(43, 102, 204, 0.12); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html[lang="en"] body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+
+    /* Automatic Install Banner for Visitors */
+    #installBanner {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: softIn 0.3s ease;
+    }
+    #installBanner.show { display: flex; }
+
+    /* PAGE 1: Calm Welcome Screen */
+    #welcomePage {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.5s ease;
+    }
+    #welcomePage.hide { opacity: 0; pointer-events: none; }
+    .welcome-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 30px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      animation: softIn 0.6s ease;
+    }
+    @keyframes softIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .flame-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+    .welcome-quote {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.8;
+      color: var(--text);
+      margin: 18px 0 28px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--btn-text);
+      border: none;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 20px 16px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 4px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .brand-area h1 { font-size: 1.12rem; font-weight: 700; }
+    .brand-area p { font-size: 0.8rem; color: var(--muted); }
+
+    .header-tools { display: flex; align-items: center; gap: 8px; }
+    .streak-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .tool-btn:hover { border-color: var(--accent); }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 800;
+      padding: 20px 16px;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .dialog-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 400px;
+      width: 100%;
+      margin-top: 24px;
+      animation: softIn 0.25s ease;
+    }
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-group { margin-bottom: 18px; }
+    .setting-group:last-child { margin-bottom: 0; }
+    .setting-label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+    .swatches { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .swatch:hover { transform: scale(1.08); }
+    .swatch.active { border-color: var(--text); transform: scale(1.12); }
+    .install-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-weekday { font-size: 0.75rem; color: var(--muted); padding-bottom: 6px; }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-day:hover { border-color: var(--accent); }
+    .cal-day.selected { background: var(--accent); color: var(--btn-text); font-weight: 700; }
+    .cal-day.today { border-color: var(--accent); }
+    .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin-top: 2px; }
+    .cal-day.selected .cal-dot { background: var(--btn-text); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      gap: 6px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+    .app-page { display: none; }
+    .app-page.active { display: block; animation: softIn 0.25s ease; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .card-title { font-size: 1rem; font-weight: 700; }
+    .subtle-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .todo-add-bar { display: flex; gap: 8px; margin-bottom: 18px; }
+    .clean-input {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .clean-input:focus { border-color: var(--accent); }
+
+    .list-divider {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 14px 0 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .todo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .todo-row:last-child { border-bottom: none; }
+    .todo-check-area { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.8px solid var(--muted);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--btn-text);
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .todo-row.done .checkbox { background: var(--accent); border-color: var(--accent); }
+    .todo-row.done .todo-label { text-decoration: line-through; color: var(--muted); }
+    .todo-label { font-size: 0.95rem; }
+    .remove-x {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 4px;
+      opacity: 0.6;
+    }
+    .remove-x:hover { opacity: 1; color: var(--danger); }
+
+    .prize-note {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .prize-note.unlocked { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+    .journal-editor {
+      width: 100%;
+      min-height: 180px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.85;
+      resize: vertical;
+      outline: none;
+    }
+    .journal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    .ghost-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { border-color: var(--accent); }
+
+    .photo-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .photo-box img { max-width: 100%; max-height: 280px; border-radius: 12px; display: block; margin-bottom: 10px; }
+
+    .archive-entry { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .archive-entry:last-child { border-bottom: none; }
+  </style>
+</head>
+<body data-mode="dark" data-accent="amber">
+
+  <!-- PAGE 1: Calm Welcome Screen -->
+  <div id="welcomePage">
+    <div class="welcome-card">
+      <div class="flame-mark">🕯️</div>
+      <div style="font-size:0.78rem; color:var(--muted); letter-spacing:1.2px; font-weight:700;">WICK &amp; WILL</div>
+      <p class="welcome-quote" id="welcomeQuote"></p>
+      <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
+        <button class="btn-primary" id="enterAppBtn" onclick="enterApp()"></button>
+        <button class="ghost-btn" id="welcomeInstallBtn" style="display:none; border-color:var(--accent); color:var(--accent);" onclick="triggerInstall()"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Automatic Install Banner for Any Visitor -->
+    <div id="installBanner">
+      <div style="font-size:0.88rem; font-weight:600;" id="bannerInstallText"></div>
+      <div style="display:flex; gap:8px; flex-shrink:0;">
+        <button class="btn-primary" style="padding:7px 14px; font-size:0.84rem;" id="bannerInstallBtn" onclick="triggerInstall()"></button>
+        <button class="ghost-btn" style="padding:7px 10px;" onclick="document.getElementById('installBanner').classList.remove('show')">✕</button>
+      </div>
+    </div>
+
+    <!-- Minimal Header -->
+    <header>
+      <div class="brand-area">
+        <div class="brand-dot" onclick="openWelcomePage()" title="Quote">🕯️</div>
+        <div>
+          <h1>Wick &amp; Will</h1>
+          <p id="humanDateLabel"></p>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <div class="streak-chip" id="streakChip"></div>
+        <button class="tool-btn" onclick="openCalendar()" id="calendarBtn" title="Calendar">📅</button>
+        <button class="tool-btn" onclick="openSettings()" id="settingsBtn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Page Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" id="tabTasks" onclick="switchPage('tasks')"></button>
+      <button class="tab-btn" id="tabJournal" onclick="switchPage('journal')"></button>
+    </nav>
+
+    <!-- PAGE 2: Calm Tasks & Prize Page -->
+    <main id="pageTasks" class="app-page active">
+      <section class="card">
+        <div class="card-top">
+          <h2 class="card-title" id="todoTitle"></h2>
+          <span class="subtle-meta" id="todoCounter">0 / 0</span>
+        </div>
+
+        <div class="todo-add-bar">
+          <input type="text" class="clean-input" id="todoInput" dir="auto" onkeydown="if(event.key==='Enter') addTodo()">
+          <button class="btn-primary" id="addTodoBtn" style="padding:10px 18px;" onclick="addTodo()"></button>
+        </div>
+
+        <div class="list-divider"><span id="pendingLabel"></span><span id="pendingCount">0</span></div>
+        <div id="pendingList"></div>
+
+        <div class="list-divider" style="margin-top:20px;"><span id="completedLabel"></span><span id="completedCount">0</span></div>
+        <div id="completedList"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <h2 class="card-title" id="prizeTitle"></h2>
+          <span class="subtle-meta" id="prizeBadge"></span>
+        </div>
+        <input type="text" class="clean-input" style="width:100%;" id="prizeInput" dir="auto" />
+        <div class="prize-note" id="prizeStatus"></div>
+      </section>
+    </main>
+
+    <!-- PAGE 3: Calm & Organized Journal Page -->
+    <main id="pageJournal" class="app-page">
+      <section class="card">
+        <div class="card-top">
+          <h2 class="card-title" id="journalTitle"></h2>
+          <span class="subtle-meta" id="saveBadge"></span>
+        </div>
+        <textarea class="journal-editor" id="journalText" dir="auto"></textarea>
+
+        <div class="photo-box" id="photoWrapper" style="display:none;">
+          <img id="photoPreview" alt="Memory" />
+          <div style="display:flex; gap:8px;">
+            <input type="text" class="clean-input" id="photoCaption" dir="auto" />
+            <button class="ghost-btn" style="color:var(--danger);" id="removePhotoBtn" onclick="removePhoto()"></button>
+          </div>
+        </div>
+
+        <div class="journal-footer">
+          <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+          <button class="ghost-btn" id="addPhotoBtn" onclick="document.getElementById('photoInput').click()"></button>
+          <span class="subtle-meta" id="wordCount">0</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <h2 class="card-title" id="archiveTitle"></h2>
+        </div>
+        <div id="memoriesList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+    <div class="dialog-box">
+      <div class="dialog-header">
+        <strong id="settingsTitle"></strong>
+        <button class="ghost-btn" onclick="closeSettings()" id="closeSettingsBtn">✕</button>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label" id="langSettingLabel"></span>
+        <div class="segmented">
+          <button class="seg-btn" id="langArBtn" onclick="setLanguage('ar')">العربية</button>
+          <button class="seg-btn" id="langEnBtn" onclick="setLanguage('en')">English</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label" id="modeSettingLabel"></span>
+        <div class="segmented">
+          <button class="seg-btn" id="darkModeBtn" onclick="setMode('dark')"></button>
+          <button class="seg-btn" id="lightModeBtn" onclick="setMode('light')"></button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label" id="colorSettingLabel"></span>
+        <div class="swatches">
+          <button class="swatch" data-a="amber" style="background:#e68a2e;" onclick="setAccent('amber')"></button>
+          <button class="swatch" data-a="emerald" style="background:#2ea376;" onclick="setAccent('emerald')"></button>
+          <button class="swatch" data-a="crimson" style="background:#d95b5b;" onclick="setAccent('crimson')"></button>
+          <button class="swatch" data-a="ochre" style="background:#d4a72c;" onclick="setAccent('ochre')"></button>
+          <button class="swatch" data-a="cobalt" style="background:#4c8bf5;" onclick="setAccent('cobalt')"></button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label" id="installSettingLabel"></span>
+        <button class="btn-primary" id="installAppBtn" style="width:100%; display:none; margin-bottom:8px;" onclick="triggerInstall()"></button>
+        <div class="install-box" id="installHintText"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Modal -->
+  <div class="modal-overlay" id="calendarModal" onclick="if(event.target===this) closeCalendar()">
+    <div class="dialog-box">
+      <div class="cal-header">
+        <button class="ghost-btn" onclick="changeCalMonth(-1)">◀</button>
+        <strong id="calMonthTitle"></strong>
+        <button class="ghost-btn" onclick="changeCalMonth(1)">▶</button>
+      </div>
+      <div class="cal-grid" id="calWeekdays"></div>
+      <div class="cal-grid" id="calDaysGrid"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+        <button class="ghost-btn" onclick="closeCalendar()" id="calCloseBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Register Real Service Worker for Instant Install Prompt */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('installAppBtn').style.display = 'block';
+      document.getElementById('welcomeInstallBtn').style.display = 'inline-block';
+      document.getElementById('installBanner').classList.add('show');
+    });
+
+    async function triggerInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          document.getElementById('installAppBtn').style.display = 'none';
+          document.getElementById('welcomeInstallBtn').style.display = 'none';
+          document.getElementById('installBanner').classList.remove('show');
+        }
+        deferredInstallPrompt = null;
+      }
+    }
+
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        enterBtn: "ابدأ يومك",
+        installBtn: "تثبيت التطبيق الآن 📲",
+        bannerText: "ثبّت Wick & Will على جهازك ليعمل كتطبيق مستقل وأوفلاين",
+        quotes: [
+          "كل يوم تكتبه هو شمعة تضيء طريقك.. لا تترك شعلتك تنطفئ.",
+          "الاستمرارية الصغيرة تصنع المعجزات.. خطوة اليوم تقربك من حلمك.",
+          "أنت لا تكتب مجرد كلمات، أنت تبني تاريخاً ستفخر بقراءته يوماً.",
+          "التزامك اليوم هو الهدية التي ستشكرك عليها نفسك غداً.",
+          "أعظم الإنجازات تبدأ بيوم واحد قررت فيه ألا تستسلم.",
+          "إنجاز مهامك الصغيرة اليوم هو الوقود الذي يصنع نجاحك الكبير."
+        ],
+        daySingle: "يوم",
+        dayPlural: "أيام",
+        settingsTitle: "الإعدادات",
+        langLabel: "اللغة",
+        modeLabel: "المظهر",
+        darkMode: "داكن",
+        lightMode: "فاتح",
+        colorLabel: "لون التطبيق",
+        installLabel: "تثبيت التطبيق",
+        installHint: "على الآيفون (Safari): اضغط زر المشاركة (⬆️) ثم اختر «إضافة إلى الصفحة الرئيسية». على الأندرويد والكمبيوتر: اضغط زر التثبيت أعلاه.",
+        weekdays: ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
+        calClose: "إغلاق",
+        tabTasks: "المهام والجائزة",
+        tabJournal: "اليوميات والذكريات",
+        todoTitle: "مهام اليوم",
+        todoPlaceholder: "أضف مهمة جديدة...",
+        addTodoBtn: "إضافة",
+        pendingLabel: "قيد التنفيذ",
+        completedLabel: "مكتملة",
+        emptyPending: "لا توجد مهام معلقة",
+        emptyCompleted: "لا توجد مهام مكتملة بعد",
+        prizeTitle: "جائزة اليوم",
+        prizePlaceholder: "اكتب مكافأتك لنفسك عند إنهاء اليوم...",
+        prizeLockedStatus: "أنهِ مهامك واكتب يومياتك لفتح جائزتك",
+        prizeUnlockedStatus: (name) => `تم فتح جائزتك اليوم: ${name}`,
+        prizeLockedBadge: "مغلقة",
+        prizeUnlockedBadge: "مفتوحة",
+        defaultPrize: "مكافأتك الخاصة",
+        journalTitle: "يومياتي",
+        saved: "محفوظ",
+        saving: "جاري الحفظ...",
+        journalPlaceholder: "اكتب أفكارك وأحداث يومك بهدوء هنا...",
+        addPhotoBtn: "إرفاق صورة",
+        captionPlaceholder: "تعليق على الصورة...",
+        removePhotoBtn: "حذف",
+        words: (n) => `${n} كلمة`,
+        archiveTitle: "الأرشيف السابق",
+        emptyArchive: "لا توجد يوميات محفوظة بعد.",
+        openDayBtn: "عرض",
+        dateLocale: "ar-EG"
+      },
+      en: {
+        dir: "ltr",
+        enterBtn: "Start Your Day",
+        installBtn: "Install App 📲",
+        bannerText: "Install Wick & Will on your device for instant offline access",
+        quotes: [
+          "Every day you write is a candle lighting your path. Keep your flame alive.",
+          "Small daily consistency creates miracles. Today's step brings your dream closer.",
+          "You aren't just writing words; you are building a story you'll be proud to read.",
+          "Your discipline today is the gift your future self will thank you for.",
+          "Great achievements begin on the day you decide never to give up.",
+          "Finishing today's small tasks is the fuel behind your biggest victories."
+        ],
+        daySingle: "Day",
+        dayPlural: "Days",
+        settingsTitle: "Settings",
+        langLabel: "Language",
+        modeLabel: "Appearance",
+        darkMode: "Dark",
+        lightMode: "Light",
+        colorLabel: "Accent Color",
+        installLabel: "Install App",
+        installHint: "On iPhone (Safari): tap Share (⬆️) then 'Add to Home Screen'. On Android & Desktop: click the Install button above.",
+        weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        calClose: "Close",
+        tabTasks: "Tasks & Prize",
+        tabJournal: "Journal & Archive",
+        todoTitle: "Today's Tasks",
+        todoPlaceholder: "Add a new task...",
+        addTodoBtn: "Add",
+        pendingLabel: "Pending",
+        completedLabel: "Completed",
+        emptyPending: "No pending tasks",
+        emptyCompleted: "No completed tasks yet",
+        prizeTitle: "Daily Prize",
+        prizePlaceholder: "Set your personal reward for finishing today...",
+        prizeLockedStatus: "Complete your tasks and write your journal to unlock today's prize",
+        prizeUnlockedStatus: (name) => `Prize unlocked: ${name}`,
+        prizeLockedBadge: "Locked",
+        prizeUnlockedBadge: "Unlocked",
+        defaultPrize: "Your Reward",
+        journalTitle: "Daily Journal",
+        saved: "Saved",
+        saving: "Saving...",
+        journalPlaceholder: "Write your thoughts and reflections calmly here...",
+        addPhotoBtn: "Attach Photo",
+        captionPlaceholder: "Photo caption...",
+        removePhotoBtn: "Remove",
+        words: (n) => `${n} words`,
+        archiveTitle: "Past Entries",
+        emptyArchive: "No saved journal entries yet.",
+        openDayBtn: "Open",
+        dateLocale: "en-US"
+      }
+    };
+
+    let store = JSON.parse(localStorage.getItem('wick_will_calm_v4') || '{"days":{},"lang":"ar","mode":"dark","accent":"amber","lastQuote":-1}');
+    if (!store.lang) store.lang = "ar";
+    if (!store.mode) store.mode = "dark";
+    if (!store.accent) store.accent = "amber";
+
+    let currentDate = new Date().toISOString().split('T')[0];
+    let calViewDate = new Date(currentDate + "T00:00:00");
+    let currentQuoteIdx = 0;
+
+    function t() { return I18N[store.lang] || I18N.ar; }
+
+    function saveStore() {
+      localStorage.setItem('wick_will_calm_v4', JSON.stringify(store));
+      const badge = document.getElementById('saveBadge');
+      if (badge) {
+        badge.textContent = t().saving;
+        setTimeout(() => badge.textContent = t().saved, 300);
+      }
+    }
+
+    function setLanguage(lang) {
+      store.lang = lang;
+      saveStore();
+      applyLanguage();
+      renderDay();
+    }
+
+    function setMode(mode) {
+      store.mode = mode;
+      document.body.setAttribute('data-mode', mode);
+      document.getElementById('darkModeBtn').classList.toggle('active', mode === 'dark');
+      document.getElementById('lightModeBtn').classList.toggle('active', mode === 'light');
+      saveStore();
+    }
+
+    function setAccent(accent) {
+      store.accent = accent;
+      document.body.setAttribute('data-accent', accent);
+      document.querySelectorAll('.swatch').forEach(el => {
+        el.classList.toggle('active', el.dataset.a === accent);
+      });
+      saveStore();
+    }
+
+    function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+
+    function pickNewQuote() {
+      const total = I18N.ar.quotes.length;
+      let next = Math.floor(Math.random() * total);
+      if (next === store.lastQuote && total > 1) next = (next + 1) % total;
+      store.lastQuote = next;
+      currentQuoteIdx = next;
+      saveStore();
+      document.getElementById('welcomeQuote').textContent = t().quotes[currentQuoteIdx];
+    }
+
+    function openWelcomePage() {
+      pickNewQuote();
+      document.getElementById('welcomePage').classList.remove('hide');
+    }
+
+    function enterApp() {
+      document.getElementById('welcomePage').classList.add('hide');
+      switchPage('tasks');
+    }
+
+    function switchPage(pageName) {
+      document.getElementById('tabTasks').classList.toggle('active', pageName === 'tasks');
+      document.getElementById('tabJournal').classList.toggle('active', pageName === 'journal');
+      document.getElementById('pageTasks').classList.toggle('active', pageName === 'tasks');
+      document.getElementById('pageJournal').classList.toggle('active', pageName === 'journal');
+      if (pageName === 'journal') renderMemories();
+    }
+
+    function applyLanguage() {
+      const dict = t();
+      document.documentElement.lang = store.lang;
+      document.documentElement.dir = dict.dir;
+
+      document.getElementById('langArBtn').classList.toggle('active', store.lang === 'ar');
+      document.getElementById('langEnBtn').classList.toggle('active', store.lang === 'en');
+
+      document.getElementById('welcomeQuote').textContent = dict.quotes[currentQuoteIdx % dict.quotes.length];
+      document.getElementById('enterAppBtn').textContent = dict.enterBtn;
+      document.getElementById('welcomeInstallBtn').textContent = dict.installBtn;
+      document.getElementById('bannerInstallText').textContent = dict.bannerText;
+      document.getElementById('bannerInstallBtn').textContent = dict.installBtn;
+
+      document.getElementById('settingsTitle').textContent = dict.settingsTitle;
+      document.getElementById('langSettingLabel').textContent = dict.langLabel;
+      document.getElementById('modeSettingLabel').textContent = dict.modeLabel;
+      document.getElementById('darkModeBtn').textContent = dict.darkMode;
+      document.getElementById('lightModeBtn').textContent = dict.lightMode;
+      document.getElementById('colorSettingLabel').textContent = dict.colorLabel;
+      document.getElementById('installSettingLabel').textContent = dict.installLabel;
+      document.getElementById('installAppBtn').textContent = dict.installBtn;
+      document.getElementById('installHintText').textContent = dict.installHint;
+      document.getElementById('calCloseBtn').textContent = dict.calClose;
+
+      document.getElementById('tabTasks').textContent = dict.tabTasks;
+      document.getElementById('tabJournal').textContent = dict.tabJournal;
+
+      document.getElementById('todoTitle').textContent = dict.todoTitle;
+      document.getElementById('todoInput').placeholder = dict.todoPlaceholder;
+      document.getElementById('addTodoBtn').textContent = dict.addTodoBtn;
+
+      document.getElementById('prizeTitle').textContent = dict.prizeTitle;
+      document.getElementById('prizeInput').placeholder = dict.prizePlaceholder;
+
+      document.getElementById('journalTitle').textContent = dict.journalTitle;
+      document.getElementById('saveBadge').textContent = dict.saved;
+      document.getElementById('journalText').placeholder = dict.journalPlaceholder;
+      document.getElementById('addPhotoBtn').textContent = dict.addPhotoBtn;
+      document.getElementById('photoCaption').placeholder = dict.captionPlaceholder;
+      document.getElementById('removePhotoBtn').textContent = dict.removePhotoBtn;
+      document.getElementById('archiveTitle').textContent = dict.archiveTitle;
+    }
+
+    function getDayData(dateStr) {
+      if (!store.days[dateStr]) {
+        store.days[dateStr] = { journal: "", photo: "", caption: "", todos: [], prize: "" };
+      }
+      return store.days[dateStr];
+    }
+
+    function isDayCompleted(d) {
+      if (!d) return false;
+      const hasJournal = (d.journal && d.journal.trim().length > 0) || Boolean(d.photo);
+      const allTodosDone = d.todos.length === 0 || d.todos.every(t => t.done);
+      return hasJournal && allTodosDone;
+    }
+
+    function hasDayActivity(d) {
+      if (!d) return false;
+      return (d.todos && d.todos.length > 0) || (d.journal && d.journal.trim().length > 0) || Boolean(d.photo);
+    }
+
+    function calculateStreak() {
+      const completedDates = Object.keys(store.days).filter(dt => isDayCompleted(store.days[dt])).sort();
+      if (completedDates.length === 0) return 0;
+      let cur = 1;
+      for (let i = 1; i < completedDates.length; i++) {
+        const prev = new Date(completedDates[i - 1]);
+        const curr = new Date(completedDates[i]);
+        const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) cur++;
+        else if (diffDays > 1) cur = 1;
+      }
+      return cur;
+    }
+
+    function updateStreakUI() {
+      const dict = t();
+      const streak = calculateStreak();
+      document.getElementById('streakChip').textContent = `🔥 ${streak} ${streak === 1 ? dict.daySingle : dict.dayPlural}`;
+    }
+
+    function openCalendar() {
+      calViewDate = new Date(currentDate + "T00:00:00");
+      renderCalendar();
+      document.getElementById('calendarModal').classList.add('open');
+    }
+
+    function closeCalendar() { document.getElementById('calendarModal').classList.remove('open'); }
+
+    function changeCalMonth(delta) {
+      calViewDate.setMonth(calViewDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const dict = t();
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+      const todayStr = new Date().toISOString().split('T')[0];
+
+      document.getElementById('calMonthTitle').textContent = calViewDate.toLocaleDateString(dict.dateLocale, {
+        month: 'long', year: 'numeric'
+      });
+
+      document.getElementById('calWeekdays').innerHTML = dict.weekdays.map(w => `<div class="cal-weekday">${w}</div>`).join('');
+
+      const firstDayIdx = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const grid = document.getElementById('calDaysGrid');
+      grid.innerHTML = "";
+
+      for (let i = 0; i < firstDayIdx; i++) grid.innerHTML += `<div></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mStr = String(month + 1).padStart(2, '0');
+        const dStr = String(day).padStart(2, '0');
+        const dateKey = `${year}-${mStr}-${dStr}`;
+        const dayRecord = store.days[dateKey];
+
+        const btn = document.createElement('button');
+        btn.className = 'cal-day';
+        if (dateKey === currentDate) btn.classList.add('selected');
+        if (dateKey === todayStr) btn.classList.add('today');
+
+        const dot = hasDayActivity(dayRecord) ? `<span class="cal-dot"></span>` : '';
+        btn.innerHTML = `<span>${day}</span>${dot}`;
+        btn.onclick = () => {
+          currentDate = dateKey;
+          renderDay();
+          closeCalendar();
+          switchPage('tasks');
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderDay() {
+      const dict = t();
+      const d = getDayData(currentDate);
+
+      const dateObj = new Date(currentDate + "T00:00:00");
+      document.getElementById('humanDateLabel').textContent = dateObj.toLocaleDateString(dict.dateLocale, {
+        weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+      });
+
+      document.getElementById('journalText').value = d.journal || "";
+      document.getElementById('photoCaption').value = d.caption || "";
+      document.getElementById('prizeInput').value = d.prize || "";
+      updateWordCount();
+
+      if (d.photo) {
+        document.getElementById('photoWrapper').style.display = "block";
+        document.getElementById('photoPreview').src = d.photo;
+      } else {
+        document.getElementById('photoWrapper').style.display = "none";
+      }
+
+      renderTodos();
+      renderMemories();
+      updatePrizeAndStreak();
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById('journalText').value.trim();
+      const count = text ? text.split(/\s+/).length : 0;
+      document.getElementById('wordCount').textContent = t().words(count);
+    }
+
+    function renderTodos() {
+      const dict = t();
+      const d = getDayData(currentDate);
+      const pendingList = document.getElementById('pendingList');
+      const completedList = document.getElementById('completedList');
+      pendingList.innerHTML = "";
+      completedList.innerHTML = "";
+
+      let pending = 0, completed = 0;
+
+      d.todos.forEach((todo, idx) => {
+        const row = document.createElement('div');
+        row.className = "todo-row" + (todo.done ? " done" : "");
+        row.innerHTML = `
+          <div class="todo-check-area" onclick="toggleTodo(${idx})">
+            <div class="checkbox">${todo.done ? "✓" : ""}</div>
+            <span class="todo-label">${escapeHtml(todo.text)}</span>
+          </div>
+          <button class="remove-x" onclick="deleteTodo(${idx})">✕</button>
+        `;
+        if (todo.done) { completed++; completedList.appendChild(row); }
+        else { pending++; pendingList.appendChild(row); }
+      });
+
+      if (pending === 0) pendingList.innerHTML = `<div class="subtle-meta" style="padding:6px 2px;">${dict.emptyPending}</div>`;
+      if (completed === 0) completedList.innerHTML = `<div class="subtle-meta" style="padding:6px 2px;">${dict.emptyCompleted}</div>`;
+
+      document.getElementById('pendingLabel').textContent = dict.pendingLabel;
+      document.getElementById('pendingCount').textContent = pending;
+      document.getElementById('completedLabel').textContent = dict.completedLabel;
+      document.getElementById('completedCount').textContent = completed;
+      document.getElementById('todoCounter').textContent = `${completed} / ${d.todos.length}`;
+    }
+
+    function updatePrizeAndStreak() {
+      const dict = t();
+      const d = getDayData(currentDate);
+      const unlocked = isDayCompleted(d);
+      const status = document.getElementById('prizeStatus');
+      const badge = document.getElementById('prizeBadge');
+
+      if (unlocked) {
+        status.classList.add('unlocked');
+        badge.textContent = dict.prizeUnlockedBadge;
+        const prizeName = d.prize.trim() ? d.prize.trim() : dict.defaultPrize;
+        status.textContent = dict.prizeUnlockedStatus(prizeName);
+      } else {
+        status.classList.remove('unlocked');
+        badge.textContent = dict.prizeLockedBadge;
+        status.textContent = dict.prizeLockedStatus;
+      }
+      updateStreakUI();
+    }
+
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const val = input.value.trim();
+      if (!val) return;
+      getDayData(currentDate).todos.push({ text: val, done: false });
+      input.value = "";
+      saveStore();
+      renderTodos();
+      updatePrizeAndStreak();
+    }
+
+    function toggleTodo(idx) {
+      const d = getDayData(currentDate);
+      d.todos[idx].done = !d.todos[idx].done;
+      saveStore();
+      renderTodos();
+      updatePrizeAndStreak();
+    }
+
+    function deleteTodo(idx) {
+      getDayData(currentDate).todos.splice(idx, 1);
+      saveStore();
+      renderTodos();
+      updatePrizeAndStreak();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 800;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          getDayData(currentDate).photo = canvas.toDataURL('image/jpeg', 0.75);
+          saveStore();
+          renderDay();
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePhoto() {
+      getDayData(currentDate).photo = "";
+      saveStore();
+      renderDay();
+    }
+
+    function renderMemories() {
+      const dict = t();
+      const list = document.getElementById('memoriesList');
+      list.innerHTML = "";
+      const keys = Object.keys(store.days).sort().reverse();
+      const nonEmpty = keys.filter(k => store.days[k].journal || store.days[k].photo);
+
+      if (nonEmpty.length === 0) {
+        list.innerHTML = `<p class="subtle-meta" style="text-align:center; padding:12px;">${dict.emptyArchive}</p>`;
+      } else {
+        nonEmpty.forEach(k => {
+          const item = store.days[k];
+          const div = document.createElement('div');
+          div.className = "archive-entry";
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:0.88rem; color:var(--accent);">${k}</strong>
+              <button class="ghost-btn" style="padding:3px 10px; font-size:0.78rem;" onclick="currentDate='${k}'; renderDay();">${dict.openDayBtn}</button>
+            </div>
+            ${item.photo ? `<img src="${item.photo}" style="max-width:100%; max-height:190px; border-radius:10px; margin:6px 0;">` : ""}
+            ${item.caption ? `<div class="subtle-meta" style="margin-bottom:4px;">${escapeHtml(item.caption)}</div>` : ""}
+            <p style="font-size:0.92rem; white-space:pre-wrap;">${escapeHtml(item.journal || "")}</p>
+          `;
+          list.appendChild(div);
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    document.getElementById('journalText').addEventListener('input', (e) => {
+      getDayData(currentDate).journal = e.target.value;
+      updateWordCount();
+      saveStore();
+      updatePrizeAndStreak();
+    });
+
+    document.getElementById('photoCaption').addEventListener('input', (e) => {
+      getDayData(currentDate).caption = e.target.value;
+      saveStore();
+    });
+
+    document.getElementById('prizeInput').addEventListener('input', (e) => {
+      getDayData(currentDate).prize = e.target.value;
+      saveStore();
+      updatePrizeAndStreak();
+    });
+
+    setMode(store.mode);
+    setAccent(store.accent);
+    pickNewQuote();
+    applyLanguage();
+    renderDay();
+  </script>
+</body>
+</html>
